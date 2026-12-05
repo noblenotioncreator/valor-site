@@ -1,0 +1,924 @@
+<!doctype html>
+<html lang="en" data-page="doc">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+(function(){var K='valor:consent',ID='G-3H6LBWD3V5',c=null,land=null,ss=window.sessionStorage;
+try{c=JSON.parse(localStorage.getItem(K)||'null');}catch(e){}
+if(!c||(c.a!=='granted'&&c.a!=='denied')||!(Date.now()-c.t<31536e6))c=null;
+var sig=navigator.globalPrivacyControl===true||navigator.doNotTrack==='1'||window.doNotTrack==='1';
+try{land=JSON.parse(ss.getItem('valor:land')||'null');if(!land){var r=ss.getItem('valor:ref')||document.referrer;land={r:r&&r.indexOf(location.origin)!==0?r:'',q:location.search};ss.setItem('valor:land',JSON.stringify(land));}ss.removeItem('valor:ref');}catch(e){}
+var V=window.valorConsent={state:c?c.a:(sig?'denied':''),signal:sig};
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});
+V.load=function(){if(V.on)return;V.on=true;window['ga-disable-'+ID]=false;
+gtag('consent','update',{analytics_storage:'granted'});if(V.loaded)return;V.loaded=true;gtag('js',new Date());
+var o={allow_google_signals:false,allow_ad_personalization_signals:false,cookie_expires:31536000};
+if(land&&!land.used){var dr=document.referrer;if(land.r&&(!dr||dr.indexOf(location.origin)===0))o.page_referrer=land.r;
+if(!/[?&]utm_source=/.test(location.search)){var q=new URLSearchParams(land.q||'');['source','medium','campaign','term','content'].forEach(function(k){var v=q.get('utm_'+k);if(v)o['campaign_'+(k==='campaign'?'name':k)]=v;});}
+land.used=1;try{ss.setItem('valor:land',JSON.stringify(land));}catch(e){}}
+gtag('config',ID,o);
+if(/^(www\.)?thevalorjiujitsu\.com$/.test(location.hostname)){var t=document.createElement('script');t.async=true;t.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(t);}};
+V.set=function(a){V.state=a;try{localStorage.setItem(K,JSON.stringify({a:a,t:Date.now(),v:1}));}catch(e){}
+if(a==='granted')V.load();else{window['ga-disable-'+ID]=true;if(V.on)gtag('consent','update',{analytics_storage:'denied'});V.on=false;
+document.cookie.split(';').forEach(function(x){var n=x.split('=')[0].trim();if(/^_ga/.test(n))['',location.hostname,'.'+location.hostname.replace(/^www\./,'')].forEach(function(d){document.cookie=n+'=; Max-Age=0; path=/'+(d?'; domain='+d:'');});});}};
+if(V.state==='granted')V.load();})();</script>
+<script>["pageswap","pagereveal"].forEach(function(n){addEventListener(n,function(e){var t=e.viewTransition;if(t){t.ready.catch(function(){});t.finished.catch(function(){});t.updateCallbackDone.catch(function(){});}});});</script>
+<title>Accessibility | Valor Jiu-Jitsu</title>
+<meta name="description" content="How the Valor Jiu-Jitsu website aims to meet WCAG 2.2 AA and how to tell us if something is hard to use.">
+<link rel="canonical" href="https://thevalorjiujitsu.com/accessibility/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Valor Jiu-Jitsu">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Accessibility | Valor Jiu-Jitsu">
+<meta property="og:description" content="How the Valor Jiu-Jitsu website aims to meet WCAG 2.2 AA and how to tell us if something is hard to use.">
+<meta property="og:url" content="https://thevalorjiujitsu.com/accessibility/">
+<meta property="og:image" content="https://thevalorjiujitsu.com/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Valor Jiu-Jitsu: Brazilian jiu-jitsu in Pasadena. Three coaches on the blue mats.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#13223A">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/bricolage-grotesque-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/instrument-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>/* Self-hosted from Google Fonts (SIL Open Font License 1.1, see OFL-*.txt). Subsets: latin, latin-ext. */
+@font-face { font-family: 'Bricolage Grotesque'; font-style: normal; font-weight: 500 800; font-stretch: 100%; font-display: swap; src: url(/fonts/bricolage-grotesque-normal-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Bricolage Grotesque'; font-style: normal; font-weight: 500 800; font-stretch: 100%; font-display: swap; src: url(/fonts/bricolage-grotesque-normal-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Instrument Sans'; font-style: italic; font-weight: 400; font-stretch: 100%; font-display: swap; src: url(/fonts/instrument-sans-italic-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Instrument Sans'; font-style: italic; font-weight: 400; font-stretch: 100%; font-display: swap; src: url(/fonts/instrument-sans-italic-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Instrument Sans'; font-style: normal; font-weight: 400; font-stretch: 100%; font-display: swap; src: url(/fonts/instrument-sans-normal-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Instrument Sans'; font-style: normal; font-weight: 400; font-stretch: 100%; font-display: swap; src: url(/fonts/instrument-sans-normal-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Instrument Sans'; font-style: normal; font-weight: 500; font-stretch: 100%; font-display: swap; src: url(/fonts/instrument-sans-normal-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Instrument Sans'; font-style: normal; font-weight: 500; font-stretch: 100%; font-display: swap; src: url(/fonts/instrument-sans-normal-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Instrument Sans'; font-style: normal; font-weight: 600; font-stretch: 100%; font-display: swap; src: url(/fonts/instrument-sans-normal-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Instrument Sans'; font-style: normal; font-weight: 600; font-stretch: 100%; font-display: swap; src: url(/fonts/instrument-sans-normal-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+</style>
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui}img{max-width:100%}[hidden]{display:none!important}.legal a{color:inherit;text-decoration:underline;text-underline-offset:2px}.doc{display:grid;max-width:760px;padding-bottom:72px}.doc section{border-top:1px solid var(--border);padding-block:22px}.doc h2{font-size:1.25rem;margin-bottom:10px}.doc p{color:var(--muted);max-width:62ch}.doc p+p{margin-top:10px}.doc a{text-decoration:underline;text-underline-offset:2px}.doc .actions{margin-top:8px}</style>
+<style>
+/* Layout: mobile-first single column; desktop editorial split (text 5 / photo 7); one accent (the logo blue), navy only for the review band and footer.
+   Single deliberate light look: this is a prototype of a real site that ships light. */
+:root {
+  --bg: #F4F6FA; --surface: #FFFFFF; --text: #0B1220; --muted: #4B5565; --border: #DCE2EC;
+  --navy: #13223A; --navy-2: #1B2F52; --navy-text: #AAB4C8;
+  --blue: #2369B3; --blue-hover: #1C5693; --blue-press: #174A80;
+  --sky: #DCE8FF; --sky-text: #9CC4FF; --mat: #1F6FD6; --focus: #1F6FD6; --error: #B42318;
+  --font-display: "Bricolage Grotesque", "Archivo", system-ui, sans-serif;
+  --font-text: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --d-fast: 180ms; --d-base: 280ms; --d-reveal: 520ms; --d-hero: 700ms;
+  --r-sm: 8px; --r-md: 14px; --r-lg: 22px; --r-pill: 999px;
+  --shadow-1: 0 1px 2px rgb(11 18 32 / 0.06), 0 2px 8px rgb(11 18 32 / 0.05);
+  --shadow-2: 0 8px 28px rgb(11 18 32 / 0.10);
+  --gutter: 16px; --hdr-h: 56px;
+  color-scheme: light;
+}
+@media (min-width: 900px) { :root { --gutter: 32px; --hdr-h: 64px; } }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-text); font-size: 1.0625rem; line-height: 1.55; overflow-x: hidden; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--blue); text-decoration: none; }
+button { font: inherit; color: inherit; }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-optical-sizing: auto; letter-spacing: -0.025em; line-height: 1.04; text-wrap: balance; }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+::selection { background: var(--sky); }
+
+.wrap { max-width: 1200px; margin-inline: auto; padding-left: max(var(--gutter), env(safe-area-inset-left, 0px)); padding-right: max(var(--gutter), env(safe-area-inset-right, 0px)); }
+.band { padding-block: 56px; }
+@media (min-width: 900px) { .band { padding-block: 88px; } }
+.band--sky { background: var(--sky); }
+.band--navy { background: var(--navy); color: #fff; }
+.band--surface { background: var(--surface); }
+
+.eyebrow { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue); margin-bottom: 12px; }
+.band--navy .eyebrow { color: var(--sky-text); }
+.display { font-size: clamp(2.625rem, 1.75rem + 2.4vw, 3.75rem); font-weight: 800; } /* 42 px on the phone, ~59 px at 1280, 60 px cap: three lines beside the photo, never four */
+.h1 { font-size: clamp(2.25rem, 1.8rem + 2.4vw, 3.5rem); font-weight: 800; }
+.h2 { font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.75rem); font-weight: 700; }
+.h3 { font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem); font-weight: 700; letter-spacing: -0.015em; }
+.lede { font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem); color: var(--muted); max-width: 34em; }
+.band--navy .lede { color: var(--navy-text); }
+.muted { color: var(--muted); }
+.small { font-size: 0.9375rem; }
+
+/* Buttons and links */
+.btn { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 24px; border-radius: 12px 12px 5px 12px; font-weight: 600; font-size: 1rem; border: 1px solid transparent; cursor: pointer; white-space: nowrap; transition: border-color 220ms var(--ease-out), color 220ms var(--ease-out), transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out); -webkit-tap-highlight-color: transparent; }
+.btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--blue-hover); transform: translateX(-102%); transition: transform 360ms var(--ease-out); }
+.btn::after { content: ""; position: absolute; left: 24px; right: 24px; bottom: 7px; height: 1px; background: currentColor; opacity: 0.45; transform: scaleX(0); transform-origin: left; transition: transform 360ms var(--ease-out); }
+.btn:is(:hover, :focus-visible)::before { transform: translateX(0); }
+.btn:is(:hover, :focus-visible)::after { transform: scaleX(1); }
+.btn:active { transform: scale(0.98); }
+.btn--primary { background: var(--blue); color: #fff; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), 0 3px 0 var(--blue-press); }
+.btn--primary:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), 0 5px 0 var(--blue-press), 0 8px 18px rgb(19 34 58 / 0.12); }
+.btn--primary:active { background: var(--blue-press); transform: scale(0.98); }
+.btn--ghost { background: transparent; color: var(--text); border-color: var(--border); }
+.btn--ghost::before { background: var(--sky); }
+.btn--ghost:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-1px); }
+.btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+.btn[aria-disabled="true"], .btn:disabled { opacity: 0.5; pointer-events: none; transform: none; box-shadow: none; }
+.band--navy .btn--ghost { color: #fff; border-color: rgb(255 255 255 / 0.28); }
+.band--navy .btn--ghost:hover { border-color: #fff; color: #fff; }
+.band--navy .btn--ghost::before { background: var(--navy-2); }
+.btn--sm { min-height: 44px; padding: 0 16px; font-size: 0.9375rem; }
+.link { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--blue); position: relative; }
+.link::before { content: ""; position: absolute; inset: -9px 0; }
+.link::after { content: ""; position: absolute; left: 0; bottom: -2px; width: 100%; height: 1.5px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 200ms var(--ease-out); }
+.link:hover::after { transform: scaleX(1); }
+.link--light { color: var(--sky-text); }
+.chev { width: 14px; height: 14px; flex: none; }
+
+/* Header */
+.hdr { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); transition: background-color var(--d-base), box-shadow var(--d-base); }
+.hdr.is-scrolled { background: var(--surface); box-shadow: 0 1px 0 var(--border); }
+.hdr__in { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: var(--hdr-h); }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--navy); min-height: 44px; }
+.brand__mark { width: 34px; height: 32px; flex: none; background: url("/img/mark.png") left center / auto 100% no-repeat; mix-blend-mode: multiply; } /* mark.png: the shield cropped from logo.jpg at 4x, 15 KB instead of 104 KB */
+.brand__word { font-family: var(--font-display); font-weight: 800; font-size: 1.125rem; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1; }
+.brand__word em { font-style: normal; font-weight: 600; color: var(--blue); letter-spacing: 0.14em; }
+.brand__word .sep { display: none; }
+@media (max-width: 399px) { .brand__word { display: none; } }
+@media (max-width: 767px) { .brand__word em { display: none; } }
+.nav { display: flex; align-items: center; gap: clamp(10px, 2.4vw, 22px); }
+.nav a:not(.btn) { color: var(--text); font-weight: 600; font-size: clamp(0.8125rem, 0.72rem + 0.45vw, 0.9375rem); min-height: 44px; display: inline-flex; align-items: center; position: relative; }
+.nav a:not(.btn)::after { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 2px; background: var(--blue); transform: scaleX(0); transform-origin: left; transition: transform 200ms var(--ease-out); }
+.nav a:not(.btn):hover::after, .nav a:not(.btn).is-active::after { transform: scaleX(1); }
+.nav .btn { min-height: 44px; padding: 0 14px; font-size: 0.875rem; }
+@media (min-width: 900px) { .nav .btn { min-height: 44px; padding: 0 18px; font-size: 0.9375rem; } }
+@media (max-width: 359px) { .nav { gap: 8px; } .nav .btn { padding: 0 11px; font-size: 0.8125rem; } } /* 320 px: the four items fit in one row without the button wrapping */
+.skip { position: absolute; left: 16px; top: -100px; z-index: 30; background: var(--surface); color: var(--blue); font-weight: 600; padding: 10px 14px; border-radius: var(--r-pill); box-shadow: var(--shadow-2); }
+.skip:focus { top: 12px; }
+#main:focus { outline: none; }
+
+/* Views */
+.view[hidden] { display: none; }
+.view.is-entering { animation: fadeUp 220ms var(--ease-out) both; }
+/* Native navigation keeps the header in place while the content changes plane. */
+@view-transition { navigation: auto; }
+/* Page change = "fade through" (2026-12-03): the header holds still, what was on screen fades out in 90 ms, then the
+   new page fades in, so the two pages never show as one double exposure. The whole-screen (root) snapshot is only what
+   the visitor saw, so leaving from far down a long page fades that view, not the top of the page. */
+@supports (view-transition-name: none) {
+  .hdr { view-transition-name: site-header; }
+  ::view-transition-group(site-header) { animation: none; z-index: 2; }
+  ::view-transition-old(site-header), ::view-transition-new(site-header) { animation: none; }
+  ::view-transition-old(root) { animation: pageLeave 90ms cubic-bezier(0.4, 0, 1, 1) both; }
+  ::view-transition-new(root) { animation: pageArrive 220ms var(--ease-out) 70ms both; }
+}
+@keyframes pageLeave { to { opacity: 0; } }
+@keyframes pageArrive { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* Hero */
+.hero { display: grid; gap: 28px; padding-block: 24px 56px; }
+.hero__text { display: grid; gap: 20px; align-content: center; }
+/* Load sequence runs only while the page is visible (the .anim class is added by script and removed once it has played), so the hero is never left invisible in a hidden tab or a thumbnail. */
+.hero .eyebrow { margin: 0; }
+.hero.anim .display { animation: headlineIn 650ms var(--ease-out) 80ms both; }
+.hero.anim .eyebrow { animation: rise 400ms var(--ease-out) 50ms both; --ry: 12px; }
+.hero.anim .lede { animation: rise 500ms var(--ease-out) 250ms both; --ry: 16px; }
+.hero.anim .actions { animation: rise 500ms var(--ease-out) 320ms both; --ry: 16px; }
+.hero__note { color: var(--muted); font-size: 0.875rem; border-left: 2px solid var(--blue); padding-left: 12px; }
+.hero__note a { text-decoration: underline; text-underline-offset: 3px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+/* Directions: Apple Maps and Google Maps side by side (iPhone users get their own maps app; nothing is sniffed). */
+.directions__label { margin: 0 0 8px; font-size: 0.875rem; font-weight: 600; color: var(--muted); }
+.directions .actions { gap: 10px; }
+.directions + .actions, .reach + .directions { margin-top: 20px; }
+@media (max-width: 479px) { .hero .actions { display: grid; } } /* small phones: the two hero buttons stack full width instead of two ragged pills */
+.hero__media { margin: 0; position: relative; border-radius: 32px 32px 8px 32px; overflow: hidden; aspect-ratio: 4 / 5; background: var(--sky); }
+.hero.anim .hero__media { animation: settle var(--d-hero) var(--ease-out) 150ms both; }
+.hero__media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+.chip { position: absolute; left: 14px; bottom: 14px; background: rgb(255 255 255 / 0.92); color: var(--navy); font-size: 0.8125rem; font-weight: 600; padding: 8px 12px; border-radius: var(--r-pill); box-shadow: var(--shadow-1); }
+@media (min-width: 900px) {
+  .hero { grid-template-columns: 5fr 6fr; gap: 56px; align-items: center; padding-block: 40px 88px; min-height: min(800px, calc(100svh - var(--hdr-h) - 40px)); }
+  .hero__media { aspect-ratio: 3 / 4; max-height: 720px; justify-self: end; width: 100%; }
+}
+
+/* Facts */
+.facts { padding-block: 0 56px; }
+.facts dl { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--r-md); overflow: hidden; }
+.facts div { background: var(--surface); padding: 20px 18px; display: grid; gap: 4px; }
+.facts dt { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem); letter-spacing: -0.025em; line-height: 1; color: var(--navy); font-variant-numeric: tabular-nums; }
+.facts dd { margin: 0; color: var(--muted); font-size: 0.9375rem; }
+@media (min-width: 768px) { .facts dl { grid-template-columns: repeat(4, minmax(0, 1fr)); } .facts div { padding: 26px 24px; } }
+
+/* Paths */
+.paths { display: grid; gap: 14px; margin-top: 28px; }
+.path { display: grid; gap: 10px; align-content: start; background: transparent; color: var(--text); padding: 22px 18px; border-radius: 0; border: 0; border-top: 2px solid var(--border); box-shadow: none; transition: border-color 240ms var(--ease-out), background-color 240ms var(--ease-out), transform 240ms var(--ease-out); }
+.path:is(:hover, :focus-visible) { border-color: var(--blue); background: var(--surface); transform: translateY(-2px); }
+.path:is(:hover, :focus-visible) .link::after { transform: scaleX(1); }
+.path p { color: var(--muted); font-size: 0.9375rem; }
+.path .link { margin-top: 4px; }
+@media (min-width: 768px) { .paths { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; } }
+@media (min-width: 1100px) { .paths { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* Coaches */
+.coaches { display: grid; gap: 28px; padding-block: 56px; }
+.coaches__media { margin: 0; border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 4 / 5; background: var(--sky); }
+.coaches__media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+.coachlist { display: grid; gap: 18px; margin-top: 24px; }
+.coachlist li { display: grid; grid-template-columns: 52px 1fr; gap: 14px; align-items: start; padding-top: 18px; border-top: 1px solid var(--border); }
+.coachlist strong { display: block; font-family: var(--font-display); font-weight: 700; font-size: 1.125rem; letter-spacing: -0.01em; }
+.coachlist span.bio { display: block; color: var(--muted); font-size: 0.9375rem; margin-top: 2px; }
+.belt { width: 52px; height: 12px; margin-top: 6px; border-radius: 2px; background: #141414; position: relative; overflow: hidden; }
+.belt::after { content: ""; position: absolute; top: 0; bottom: 0; right: 8px; width: 12px; background: #C8102E; }
+.belt--brown { background: #5A3A22; }
+.belt--brown::after { background: #141414; }
+.belt--purple { background: #5A2D82; }
+.belt--purple::after { background: #141414; }
+@media (min-width: 900px) { .coaches { grid-template-columns: 6fr 5fr; gap: 64px; align-items: center; padding-block: 88px; } .coaches__media { aspect-ratio: 3 / 4; max-height: 640px; } }
+
+/* Room strip */
+.room { padding-block: 0 56px; }
+.strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.strip figure { margin: 0; border-radius: var(--r-sm); overflow: hidden; aspect-ratio: 3 / 4; background: var(--sky); }
+.strip img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+.strip figure:nth-child(2) img { object-position: 50% 72%; }
+.strip figure:nth-child(3) img { object-position: 50% 50%; }
+.strip figure:nth-child(4) img { object-position: 50% 62%; }
+.caption { margin-top: 14px; color: var(--text); font-size: 1rem; }
+@media (min-width: 768px) { .strip { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .strip { gap: 14px; } .strip figure { border-radius: var(--r-md); aspect-ratio: 4 / 5; } .room { padding-block: 0 88px; } }
+
+/* Reviews */
+.quotes { display: grid; grid-auto-flow: column; grid-auto-columns: min(82%, 340px); gap: 14px; margin-top: 28px; margin-inline: -16px; padding-inline: 16px; padding-bottom: 6px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; scrollbar-width: thin; scrollbar-color: rgb(170 180 200 / 0.4) transparent; }
+.quote { scroll-snap-align: start; }
+.quote footer { display: flex; align-items: center; gap: 10px; line-height: 1.35; }
+.quote footer a { color: var(--sky-text); font-weight: 600; }
+.quote__avatar { width: 32px; height: 32px; border-radius: 50%; flex: none; object-fit: cover; background: var(--navy); }
+.quote__avatar--init { display: inline-grid; place-items: center; background: var(--blue); color: #fff; font-weight: 700; font-size: 0.875rem; }
+.reviews__note { color: var(--navy-text); font-size: 0.8125rem; margin-top: 16px; max-width: 72ch; }
+.reviews__asof { color: var(--navy-text); font-size: 0.8125rem; margin-top: 12px; }
+.quote { margin: 0; background: var(--navy-2); border-radius: var(--r-md); padding: 22px; display: grid; gap: 12px; align-content: start; border: 1px solid transparent; }
+.quote--pending { background: transparent; border: 1.5px dashed rgb(170 180 200 / 0.45); }
+.stars { color: var(--sky-text); letter-spacing: 0.14em; font-size: 0.9375rem; }
+.quote p { color: #fff; }
+.quote--pending p { color: var(--navy-text); font-style: italic; }
+.quote footer { color: var(--navy-text); font-size: 0.875rem; }
+.reviews .link { margin-top: 24px; }
+.quotes:empty { display: none; }   /* live domain before a Places key: rating, heading and the Google link only, no placeholder cards */
+.reviews:has(.quotes:empty) .link { margin-top: 8px; }
+@media (min-width: 768px) { .quotes { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-inline: 0; padding-inline: 0; padding-bottom: 0; overflow: visible; } .quotes[data-n="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .quotes[data-n="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); } }   /* 2, 3 or 4 cards never leave an orphan row on desktop */
+
+/* Visit */
+.visit { display: grid; gap: 28px; padding-block: 56px; }
+.visit__map { border-radius: var(--r-md); overflow: hidden; background: var(--surface); border: 1px solid var(--border); }
+.visit__map svg { display: block; width: 100%; height: auto; }
+@media (max-width: 599px) { .visit__map .minor { display: none; } } /* cross-street names and the scale note render near 7 px on a phone */
+.hours { width: 100%; border-collapse: collapse; margin-block: 20px; font-variant-numeric: tabular-nums; }
+.hours th, .hours td { text-align: left; padding: 9px 0; border-bottom: 1px solid var(--border); font-weight: 500; font-size: 0.9375rem; }
+.hours th { color: var(--muted); font-weight: 500; width: 45%; }
+.hours tr.is-today th, .hours tr.is-today td { color: var(--blue); font-weight: 600; }
+@media (min-width: 900px) { .visit { grid-template-columns: 7fr 5fr; gap: 64px; align-items: center; padding-block: 88px; } }
+
+/* Footer */
+.foot { padding-block: 48px 32px; }
+.foot__in { display: grid; gap: 28px; }
+.foot .word { font-family: var(--font-display); font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; font-size: 1.375rem; display: block; line-height: 1.1; }
+.foot .word--thin { font-weight: 600; color: var(--sky-text); letter-spacing: 0.18em; font-size: 0.9375rem; }
+.foot p { color: var(--navy-text); margin-top: 10px; font-size: 0.9375rem; }
+.foot__reach { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.foot__reach .link { font-weight: 500; min-height: 26px; }
+.foot__reach .link::before { inset: -3px 0; } /* stacked 6 px apart: the default -9px tap area would overlap the next link */
+.foot nav, .social { display: flex; flex-wrap: wrap; gap: 10px 20px; }
+.social { gap: 10px 14px; }
+.foot nav a, .social a { color: #fff; font-weight: 600; font-size: 0.9375rem; min-height: 44px; display: inline-flex; align-items: center; }
+.social a { color: var(--navy-text); font-weight: 500; font-size: 0.875rem; }
+.social a:hover, .foot nav a:hover { color: var(--sky-text); }
+.legal { color: var(--navy-text); font-size: 0.8125rem; border-top: 1px solid rgb(170 180 200 / 0.2); padding-top: 20px; }
+@media (min-width: 900px) { .foot__in { grid-template-columns: 1.3fr 1fr 1.1fr; align-items: start; } .legal { grid-column: 1 / -1; } } /* the five social links fit one row from 1140 up */
+@media (min-width: 900px) and (max-width: 1139px) { .foot__in { grid-template-columns: 1.3fr 1fr; } .social { grid-column: 1 / -1; } } /* narrower desktops: social row spans the width instead of orphaning "Yelp" */
+
+/* Page heads */
+.page-head { padding-block: 24px 20px; display: grid; gap: 12px; }
+.page-head .eyebrow { margin: 0; }
+@media (min-width: 900px) { .page-head { padding-block: 48px 28px; } }
+
+/* Schedule */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; padding-block: 4px 22px; }
+.chip-btn { min-height: 44px; padding: 0 16px; border-radius: var(--r-pill); border: 1.5px solid var(--border); background: var(--surface); font-weight: 600; font-size: 0.9375rem; cursor: pointer; transition: background-color var(--d-fast), border-color var(--d-fast), color var(--d-fast); }
+.chip-btn:hover { border-color: var(--blue); color: var(--blue); }
+.chip-btn[aria-pressed="true"] { background: var(--sky); border-color: var(--sky); color: var(--blue); }
+.sched { padding-bottom: 40px; }
+/* GymDesk schedule frame: kept rendered (not display:none) in every state so the frame can still measure itself and report its height */
+.schedule-layout { display: grid; gap: 28px; padding-bottom: 48px; }
+.schedule-layout .sched { min-width: 0; padding: 0; }
+.schedule-surface { min-width: 0; background: var(--surface); border-radius: 24px; padding: 16px 12px 12px; box-shadow: 0 12px 40px rgb(19 34 58 / 0.045); }
+.schedule-caption { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px 16px; padding: 0 8px 14px; border-bottom: 1px solid var(--border); margin-bottom: 8px; }
+.schedule-caption strong { font-family: var(--font-display); font-size: 1.125rem; }
+.schedule-caption span { font-size: 0.875rem; color: var(--muted); }
+.schedule-caption a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.gd-sched { background: var(--surface); border: 0; border-radius: 18px; padding: 0; }
+.gd-sched iframe { display: block; width: 100%; border: 0; min-height: 420px; }
+.first-visit { align-self: start; padding: 24px 0; border-top: 2px solid var(--blue); }
+.first-visit h2 { max-width: 12ch; }
+.first-visit p { color: var(--muted); margin-block: 16px; font-size: 1rem; }
+.first-visit ul { display: grid; gap: 14px; margin-block: 24px; }
+.first-visit li { border-bottom: 1px solid var(--border); padding-bottom: 14px; font-size: 0.9375rem; }
+.first-visit li b { display: block; font-weight: 600; }
+.first-visit li span { color: var(--muted); }
+.first-visit .btn { width: 100%; }
+.first-visit .visit-phone { display: block; margin-top: 16px; text-align: center; font-size: 0.9375rem; text-decoration: underline; text-underline-offset: 3px; }
+@media (min-width: 1100px) { .schedule-layout { gap: 36px; padding-bottom: 72px; } .schedule-surface { padding: 24px 18px 12px; } .first-visit { display: grid; grid-template-columns: 1.1fr 1.8fr auto; align-items: center; gap: 28px; } .first-visit h2 { font-size: 1.75rem; max-width: 16ch; } .first-visit ul { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; gap: 20px; } .first-visit li { height: 100%; } .first-visit__intro p:last-child { margin-bottom: 0; } }
+.sched[data-state="idle"] .gd-sched, .sched[data-state="failed"] .gd-sched, .sched[data-state="preview"] .gd-sched { height: 0; overflow: hidden; visibility: hidden; padding: 0; border: 0; }
+.sched__wait { color: var(--muted); font-size: 0.9375rem; display: none; padding: 4px 2px 10px; }
+.sched[data-state="loading"] .sched__wait { display: block; }
+.sched__fallback { display: none; gap: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); padding: 22px; }
+.sched[data-state="failed"] .sched__fallback { display: grid; }
+.sched__preview { display: none; }
+.sched[data-state="preview"] .sched__preview { display: block; }
+.sched__note { color: var(--muted); font-size: 0.8125rem; margin-bottom: 6px; }
+.sched__about { margin-top: 18px; max-width: 62ch; }
+/* The calendar is rendered by Valor from Gymdesk's public widget data. */
+.sched[data-mode="native"] .gd-sched { display: none; }
+.native-calendar[hidden], .native-days[hidden], .native-fallback[hidden] { display: none; }
+.native-calendar { padding: 6px 8px 8px; }
+.native-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-block: 4px 16px; }
+.native-range { font: 700 1.125rem/1.4 var(--font-display); }
+.native-controls__row { display: flex; flex: 1; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.native-week-nav, .native-modes { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.native-week-nav strong { flex-basis: 100%; font-family: var(--font-display); font-size: 1.125rem; margin-bottom: 2px; }
+.native-week-nav button, .native-modes button { min-height: 44px; border: 1px solid var(--border); border-radius: 8px; padding: 0 12px; color: var(--muted); background: transparent; font: 600 0.875rem var(--font-text); cursor: pointer; }
+.native-modes button[aria-pressed="true"] { background: var(--navy); color: white; border-color: var(--navy); }
+.native-week-nav button:hover, .native-week-nav button:focus-visible { color: var(--blue); border-color: var(--blue); }
+.native-week-nav button:disabled { opacity: 0.45; cursor: wait; }
+.native-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.native-filters .chip-btn { background: transparent; min-height: 44px; padding: 0 14px; font-size: 0.875rem; }
+.native-filters .chip-btn[aria-pressed="true"] { background: var(--sky); color: var(--blue); border-color: var(--sky); }
+.native-filter-select { display: none; position: relative; margin-bottom: 16px; }
+.native-filter-select select { width: 100%; min-height: 44px; appearance: none; border: 1px solid var(--border); border-radius: 10px; padding: 8px 38px 8px 12px; font: 500 1rem var(--font-text); color: var(--text); background: var(--surface); }
+.native-filter-select::after { content: ""; position: absolute; right: 17px; top: 16px; width: 7px; height: 7px; border-right: 2px solid var(--blue); border-bottom: 2px solid var(--blue); transform: rotate(45deg); pointer-events: none; }
+.native-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 16px; }
+.native-day-tab { position: relative; display: grid; justify-items: center; gap: 6px; padding: 8px 0; min-height: 64px; border: 0; border-radius: 12px; cursor: pointer; background: transparent; color: var(--muted); font-size: 0.875rem; transition: background-color 200ms, color 200ms; }
+.native-day-tab b { font: 700 1.5rem/1 var(--font-display); color: var(--navy); }
+.native-day-tab[aria-selected="true"] { color: white; background: var(--navy); }
+.native-day-tab[aria-selected="true"] b { color: white; }
+.native-day-tab[aria-current="date"]::after { content: ""; width: 16px; height: 2px; background: var(--blue); position: absolute; bottom: 4px; }
+.native-day-tab[aria-selected="true"]::after { background: white; }
+.native-day-tab:hover:not([aria-selected="true"]) { background: var(--sky); }
+.native-summary { font-size: 0.9375rem; color: var(--muted); padding-bottom: 16px; }
+.native-agenda { min-width: 0; min-height: 140px; }
+/* Hold about the calendar's usual height until the first week arrives, so the sections below do not jump down. */
+.sched[data-mode="native"][data-state="idle"] .native-calendar { min-height: 640px; }
+@media (min-width: 1100px) { .sched[data-mode="native"][data-state="idle"] .native-calendar { min-height: 760px; } }
+.native-day { min-width: 0; align-self: start; }
+.native-day__title { font: 700 1.125rem/1.3 var(--font-display); margin-bottom: 14px; }
+.native-day__title span { display: block; font: 400 0.875rem/1.5 var(--font-text); color: var(--muted); margin-top: 3px; }
+.native-day[data-today="true"] .native-day__title { color: var(--blue); }
+.native-agenda[data-view="day"] .native-day__title { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+.native-events { display: grid; }
+.native-event { display: grid; grid-template-columns: 100px minmax(0, 1fr) auto; align-items: center; gap: 18px; padding: 18px 0; border-top: 1px solid var(--border); }
+.native-event__detail { min-width: 0; }
+.native-event__time { font-size: 1rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--navy); }
+.native-event__end { display: block; color: var(--muted); font-size: 0.875rem; font-weight: 400; }
+.native-event__range { display: none; }
+.native-event__title { font: 700 clamp(1.0625rem, 1rem + .3vw, 1.25rem)/1.3 var(--font-display); letter-spacing: -.015em; overflow-wrap: anywhere; text-wrap: pretty; }
+.native-event__meta { font-size: 0.875rem; color: var(--muted); margin-top: 5px; }
+.native-event__format { font-size: 0.875rem; color: var(--blue); border-bottom: 2px solid var(--sky); padding-bottom: 3px; }
+.native-event[data-cancelled="true"] .native-event__meta { color: var(--error); font-weight: 600; }
+.native-empty { font-size: 1rem; padding-block: 20px 36px; color: var(--muted); max-width: 38ch; }
+.native-source { font-size: 0.875rem; color: var(--muted); margin-top: 20px; }
+.native-closures { font-size: 0.875rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 14px; margin-top: 20px; }
+.native-fallback { font-size: 1rem; color: var(--muted); padding-block: 12px; }
+.native-agenda[data-view="week"] { display: grid; gap: 24px; }
+@media (min-width: 700px) { .native-agenda[data-view="week"] { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) {
+  .native-calendar { padding-inline: 0; }
+  .native-week-nav strong { flex-basis: auto; margin-right: 18px; }
+  .native-agenda[data-view="week"] { grid-template-columns: repeat(var(--week-columns, 6), minmax(0, 1fr)); gap: 0; align-items: start; }
+  .native-agenda[data-view="week"] .native-day { padding-inline: 14px; border-left: 1px solid var(--border); }
+  .native-agenda[data-view="week"] .native-day:first-child { padding-left: 0; border-left: 0; }
+  .native-agenda[data-view="week"] .native-day:last-child { padding-right: 0; }
+  .native-agenda[data-view="week"] .native-event { grid-template-columns: minmax(0, 1fr); gap: 8px; padding-block: 14px; }
+  .native-agenda[data-view="week"] .native-event__time { font-size: 0.875rem; }
+  .native-agenda[data-view="week"] .native-event__time > span:not(.native-event__range) { display: none; }
+  .native-agenda[data-view="week"] .native-event__range { display: block; }
+  .native-agenda[data-view="week"] .native-event__title { font-size: 1rem; line-height: 1.35; }
+  .native-agenda[data-view="week"] .native-event__format { justify-self: start; }
+  .native-agenda[data-view="week"] .native-event__format { display: none; }
+  .native-agenda[data-view="week"] .native-event__meta { display: none; }
+  .native-agenda[data-view="week"] .native-event[data-cancelled="true"] .native-event__meta { display: block; }
+  .native-agenda[data-view="week"] .native-empty { font-size: 0.875rem; padding-top: 12px; }
+}
+@media (max-width: 600px) {
+  [data-view="schedule"] .page-head { padding-block: 20px 18px; gap: 10px; }
+  .native-controls { display: grid; gap: 10px; }
+  .native-filters { display: none; }
+  .native-filter-select { display: block; }
+  .native-week-nav, .native-modes { gap: 4px; }
+  .native-week-nav button, .native-modes button { padding-inline: 10px; }
+}
+@media (max-width: 479px) { .native-calendar { padding-inline: 2px; } .native-event { grid-template-columns: 80px minmax(0, 1fr); gap: 8px 12px; padding-block: 18px; } .native-event__format { grid-column: 2; justify-self: start; } .native-day-tab { font-size: 0.8125rem; } .native-day-tab b { font-size: 1.25rem; } }
+.native-contact { border-top: 1px solid var(--border); padding-top: 8px; }
+.native-contact summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; cursor: pointer; font-weight: 600; font-size: 1rem; color: var(--blue); list-style: none; }
+.native-contact summary::-webkit-details-marker { display: none; }
+.native-contact summary::after { content: "+"; font-size: 1.5rem; font-weight: 400; }
+.native-contact[open] summary::after { content: "−"; }
+.native-form { display: grid; gap: 20px; padding-top: 12px; }
+.native-form__intro { color: var(--muted); font-size: 0.9375rem; }
+.native-form__required, .native-form__privacy { color: var(--muted); font-size: 0.875rem; line-height: 1.6; }
+.native-form__required { margin-top: -10px; }
+.native-form__privacy a { text-decoration: underline; text-underline-offset: 3px; }
+.native-field__required { color: var(--blue); }
+.native-form__fields { display: grid; gap: 18px; }
+.native-field { display: grid; align-content: start; min-width: 0; gap: 7px; font-size: 0.9375rem; font-weight: 600; }
+.native-field input, .native-field textarea { min-width: 0; width: 100%; min-height: 48px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px; color: var(--text); font: 400 1rem/1.4 var(--font-text); transition: border-color 180ms, background-color 180ms, box-shadow 180ms; }
+.native-field input:hover, .native-field textarea:hover { border-color: var(--blue); }
+.native-field input:focus, .native-field textarea:focus { background: var(--surface); border-color: var(--blue); box-shadow: 0 0 0 3px rgb(35 105 179 / .1); }
+.native-field textarea { resize: vertical; }
+.native-field input[aria-invalid="true"], .native-field textarea[aria-invalid="true"] { border-color: var(--error); }
+.native-field__error, .native-form__message { font-size: 0.875rem; color: var(--error); font-weight: 400; }
+.native-field__error:empty, .native-form__message:empty { display: none; }
+.native-form__success, .native-form__fallback { display: grid; gap: 16px; padding-block: 16px 4px; }
+.native-form__success { border-top: 2px solid var(--blue); margin-top: 12px; }
+.native-form__success .h3 { font-size: 1.5rem; }
+.native-form__fallback > a { justify-self: start; min-height: 44px; display: inline-flex; align-items: center; }
+@media (min-width: 600px) { .native-form__fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } .native-field[data-field="comment"] { grid-column: 1 / -1; } }
+@media (prefers-reduced-motion: reduce) { .native-day-tab { transition: none; } }
+#contact, #coaches, #visit, #reviews { scroll-margin-top: calc(var(--hdr-h) + 12px); }   /* in-page links on the live pages land below the sticky header */
+.days { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-bottom: 1px solid var(--border); margin-bottom: 8px; }
+.day-tab { background: none; border: 0; min-height: 56px; display: grid; justify-items: center; align-content: center; gap: 2px; cursor: pointer; color: var(--muted); font-weight: 600; font-size: 0.8125rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.day-tab b { font-family: var(--font-display); font-weight: 700; font-size: 1.125rem; letter-spacing: -0.01em; color: var(--text); font-variant-numeric: tabular-nums; }
+.day-tab[aria-selected="true"] { color: var(--blue); }
+.day-tab[aria-selected="true"] b { color: var(--blue); }
+.day-tab::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: transparent; }
+.day-tab.is-today::after { background: var(--mat); }
+.days__ind { position: absolute; bottom: -1px; left: 0; height: 2px; width: calc(100% / 6); background: var(--blue); transform: translateX(calc(var(--x, 0) * 100%)); transition: transform var(--d-base) var(--ease-out); }
+.board { display: grid; gap: 18px; }
+.day { display: grid; gap: 10px; align-content: start; }
+.day__h { font-family: var(--font-display); font-weight: 700; font-size: 1.0625rem; letter-spacing: -0.01em; color: var(--navy); padding-block: 6px; display: none; }
+.rows { display: grid; gap: 8px; }
+.row { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 12px 14px; transition: border-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out); }
+.row:hover { border-color: var(--blue); box-shadow: var(--shadow-1); }
+.row time { font-variant-numeric: tabular-nums; font-weight: 600; font-size: 0.9375rem; color: var(--navy); }
+.row .name { font-weight: 600; grid-column: 1; }
+.row .sub { color: var(--muted); font-size: 0.875rem; grid-column: 1; }
+.pill { grid-column: 2; grid-row: 1 / span 3; align-self: start; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 9px; border-radius: 6px; background: var(--sky); color: var(--navy); white-space: nowrap; }
+.pill--nogi { background: var(--navy); color: #fff; }
+.pill--open { background: transparent; border: 1px solid var(--border); color: var(--muted); }
+.empty { color: var(--muted); padding: 20px 4px; font-size: 0.9375rem; }
+@media (max-width: 767px) { .board .day.is-off { display: none; } }
+@media (min-width: 768px) {
+  .days { display: none; }
+  .board { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .day__h { display: block; border-bottom: 2px solid var(--border); }
+  .day.is-today .day__h { border-color: var(--blue); color: var(--blue); }
+  .row { padding: 12px; }
+}
+@media (min-width: 1100px) { .board { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; } .row { grid-template-columns: 1fr; } .pill { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 2px; } }
+.strip-cta { display: grid; gap: 16px; align-items: center; }
+.strip-cta .h3 { max-width: 28em; }
+@media (min-width: 768px) { .strip-cta { grid-template-columns: 1fr auto; gap: 32px; } }
+
+/* Pricing */
+.plans { display: grid; gap: 14px; padding-block: 8px 40px; }
+.plan { min-width: 0; background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--r-md); padding: 24px; display: grid; grid-template-rows: auto auto auto 1fr auto; gap: 14px; align-content: start; position: relative; transition: border-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out), transform 200ms var(--ease-out); }
+.plan:hover { border-color: var(--blue); box-shadow: var(--shadow-2); transform: translateY(-2px); }
+.plan--hi { border-color: var(--blue); }
+.plan .tag { position: absolute; top: -12px; left: 20px; background: var(--blue); color: #fff; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 10px; border-radius: var(--r-pill); }
+.plan .for { color: var(--muted); font-size: 0.9375rem; }
+.price { display: flex; align-items: baseline; gap: 6px; font-family: var(--font-display); font-variant-numeric: tabular-nums; }
+.price b { font-size: 2.5rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: var(--navy); }
+.price span { color: var(--muted); font-family: var(--font-text); font-size: 0.9375rem; }
+.plan ul { display: grid; gap: 8px; align-content: start; }
+.plan li { display: grid; grid-template-columns: 18px 1fr; gap: 8px; align-items: start; font-size: 0.9375rem; }
+.plan li svg { width: 18px; height: 18px; color: var(--blue); margin-top: 2px; }
+.plan .actions { display: grid; gap: 10px; margin-top: 6px; align-items: start; }
+.plan .link { font-size: 0.9375rem; }
+@media (min-width: 768px) { .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; } }
+@media (min-width: 1100px) { .plans { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.terms { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); padding: 18px 20px; display: grid; gap: 6px; }
+.terms strong { font-weight: 600; }
+.terms .small { color: var(--muted); }
+
+/* FAQ and contact */
+.faq-grid { display: grid; gap: 40px; padding-bottom: 56px; }
+.acc { border-top: 1px solid var(--border); }
+.acc__item { border-bottom: 1px solid var(--border); }
+.acc__btn { width: 100%; background: none; border: 0; text-align: left; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; font-family: var(--font-display); font-weight: 700; font-size: 1.0625rem; letter-spacing: -0.01em; cursor: pointer; min-height: 56px; }
+.acc__btn:hover { color: var(--blue); }
+.acc__btn svg { width: 20px; height: 20px; flex: none; color: var(--blue); transition: transform var(--d-base) var(--ease-out); }
+.acc__btn[aria-expanded="true"] svg { transform: rotate(45deg); }
+.acc__panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--d-base) var(--ease-out); }
+.acc__panel > div { overflow: hidden; min-height: 0; }
+.acc__panel p { color: var(--muted); padding-bottom: 20px; max-width: 60ch; }
+.acc__item.is-open .acc__panel { grid-template-rows: 1fr; }
+.contact { display: grid; gap: 28px; }
+/* Free-trial card: three steps and one button to the gym's GymDesk trial form (details + waiver). GymDesk refuses to be framed, so it is a link, not an embed. */
+.book { display: grid; gap: 20px; align-content: start; align-self: start; background: var(--surface); border: 0; border-top: 3px solid var(--blue); border-radius: 6px 28px 28px 28px; padding: 26px; box-shadow: 0 12px 40px rgb(19 34 58 / 0.05); }
+.book__intro { color: var(--muted); font-size: 1rem; max-width: 42ch; }
+.book__meta { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 0.875rem; color: var(--navy); }
+.book__meta span { padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+.book__steps { display: grid; gap: 14px; counter-reset: step; }
+.book__steps li { position: relative; padding-left: 40px; min-height: 28px; color: var(--muted); counter-increment: step; }
+.book__steps li::before { content: counter(step); position: absolute; left: 0; top: -2px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: var(--sky); color: var(--navy); font: 700 0.875rem/1 var(--font-display); }
+.book__steps b { color: var(--text); font-weight: 600; }
+.book__go { justify-self: start; }
+.book .note { color: var(--muted); font-size: 0.875rem; }
+.book .note a { text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 479px) { .book__go { justify-self: stretch; } }
+.info { display: grid; gap: 18px; align-content: start; }
+.info address { font-style: normal; }
+.info .hours { margin-block: 0; }
+.reach p + p { margin-top: 10px; }
+.reach .link { word-break: break-all; }
+@media (min-width: 900px) { .faq-grid { grid-template-columns: 1fr; padding-bottom: 88px; } .contact { grid-template-columns: 7fr 5fr; gap: 48px; } .book { padding: 28px; } }
+@media (min-width: 1100px) { .acc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 0 48px; border-top: 0; } .acc__item { border-top: 1px solid var(--border); border-bottom: 0; } }
+
+/* Reveal and keyframes */
+@keyframes rise { from { opacity: 0; transform: translateY(var(--ry, 24px)); } to { opacity: 1; transform: none; } }
+@keyframes settle { from { opacity: 0; transform: scale(1.025); clip-path: inset(0 0 8% 0 round 32px); } to { opacity: 1; transform: none; clip-path: inset(0 round 32px 32px 8px 32px); } }
+@keyframes headlineIn { from { opacity: 0; transform: translateY(18px); clip-path: inset(0 0 15% 0); } to { opacity: 1; transform: none; clip-path: inset(0); } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.reveal.is-revealing { animation: rise 480ms var(--ease-out) both; --ry: 14px; }
+@media (hover: hover) and (pointer: fine) {
+  .strip img { transition: transform 650ms var(--ease-out); }
+  .strip figure:hover img { transform: scale(1.035); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero.anim .display, .hero.anim .eyebrow, .hero.anim .lede, .hero.anim .actions, .hero.anim .hero__media, .reveal.is-revealing { animation: none !important; }
+  .view.is-entering { animation: fade 120ms both; }
+  .btn, .btn::before, .btn::after, .path, .plan, .row, .link::after, .nav a::after, .days__ind, .acc__btn svg, .acc__panel, .strip img { transition: none !important; }
+  .btn:hover, .btn:active, .path:hover, .path:focus-visible, .plan:hover, .strip figure:hover img { transform: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+<style>.consent{position:fixed;z-index:40;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));display:grid;gap:12px;max-width:440px;padding:16px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:var(--r-md);box-shadow:0 12px 32px rgb(19 34 58 / .2);font-family:var(--font-text)}.consent__text{margin:0;font-size:.9375rem;line-height:1.45}.consent__text a{color:var(--blue);text-decoration:underline;text-underline-offset:2px}.consent__actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.consent__btn{min-height:44px;border-radius:10px;border:1.5px solid var(--navy);background:var(--surface);color:var(--navy);font:600 .9375rem/1 var(--font-text);cursor:pointer}.consent__btn:hover{background:var(--sky)}.consent__btn:focus-visible{outline:3px solid var(--focus);outline-offset:3px}html.consent-open{scroll-padding-bottom:calc(var(--consent-h,170px) + 12px)}html.consent-open body{padding-bottom:calc(var(--consent-h,170px) + 12px)}.legal__btn{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}.legal__btn:focus-visible{outline:3px solid var(--focus);outline-offset:3px}</style>
+</head>
+<body>
+<a class="skip" href="#main" data-skip>Skip to content</a>
+<div class="consent" id="consent" role="region" aria-label="Cookie choice" hidden><p class="consent__text">May we use analytics cookies? Google Analytics would show us which pages help people find a class. Nothing is tracked unless you accept. <a href="/privacy/">Privacy Policy</a></p><div class="consent__actions"><button type="button" class="consent__btn" data-consent="granted">Accept</button><button type="button" class="consent__btn" data-consent="denied">Decline</button></div></div>
+<header class="hdr" id="hdr">
+  <div class="wrap hdr__in">
+    <a href="/" class="brand" aria-label="Valor Jiu-Jitsu, home">
+      <span class="brand__mark" aria-hidden="true"></span>
+      <span class="brand__word">Valor <em>Jiu-Jitsu</em></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/schedule/" data-nav="schedule">Schedule</a>
+      <a href="/pricing/" data-nav="pricing">Pricing</a>
+      <a href="/faq/" data-nav="faq">FAQ</a>
+      <a href="/faq/#contact" class="btn btn--primary">Free Trial</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="view" data-view="doc" aria-label="Accessibility">
+  <div class="wrap page-head">
+    <p class="eyebrow">Accessibility</p>
+    <h1 class="h1">Accessibility</h1>
+    <p class="lede">We want everyone to be able to use this website. Last reviewed December 3, 2026.</p>
+  </div>
+  <div class="wrap doc">
+    <section><h2 class="h3">What We Aim For</h2><p>This site aims to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA: readable contrast, every link and button reachable by keyboard with a visible focus outline, descriptions on photos, and less motion when your device asks for it.</p></section>
+    <section><h2 class="h3">Parts We Don't Control</h2><p>The class schedule, the sign-up forms and the waiver run on GymDesk, and map links open Google Maps. If one of them gets in your way, call <a href="tel:+16263455348">(626) 345-5348</a> and we'll book you in by phone.</p></section>
+    <section><h2 class="h3">Tell Us</h2><p>If something on this site is hard to use, email <a href="mailto:thevalorjiujitsu@gmail.com">thevalorjiujitsu@gmail.com</a> or call <a href="tel:+16263455348">(626) 345-5348</a>. Tell us the page and what happened, and we'll fix it or help you another way.</p></section>
+  </div>
+</section>
+</main>
+
+<footer class="foot band band--navy">
+  <div class="wrap foot__in">
+    <div class="foot__brand">
+      <span class="word">Valor</span>
+      <span class="word word--thin">Jiu-Jitsu</span>
+      <p>36 S Los Robles Ave<br>Pasadena, CA 91101</p>
+      <p class="foot__reach"><a class="link link--light" href="tel:+16263455348">(626) 345-5348</a><a class="link link--light" href="mailto:thevalorjiujitsu@gmail.com">thevalorjiujitsu@gmail.com</a></p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="/schedule/">Schedule</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="/faq/">FAQ</a>
+      <a href="/faq/#contact">Free Trial</a>
+    </nav>
+    <div class="social">
+      <a href="https://www.instagram.com/valorjiujitsu" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/profile.php?id=61562086900852" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.tiktok.com/@valorjiujitsu" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.youtube.com/@valorjiujitsu-ry9fu" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.yelp.com/biz/valor-jiu-jitsu-pasadena" target="_blank" rel="noopener">Yelp</a>
+    </div>
+    <p class="legal">© 2026 Valor Jiu-Jitsu · <a href="/privacy/">Privacy</a> · <a href="/accessibility/">Accessibility</a> · <button type="button" class="legal__btn" data-consent-open>Cookie settings</button></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- Membership and FAQ data ----------
+     @prerender-start: pure data and templates only (no DOM). build-site.mjs evaluates this block in Node to write the
+     pricing cards, the FAQ and their structured data into the static pages, so crawlers that run no script see them. */
+  /* Sign-up runs on GymDesk (gym AEQWL): one form per plan, each with the waiver and the card (Square behind GymDesk).
+     GymDesk refuses to be framed (X-Frame-Options: SAMEORIGIN) and widgets.js has no sign-up widget, so the buttons
+     link out in the same tab. check-signup.mjs compares these forms' names and prices with PLANS before every deploy. */
+  const GD_SIGNUP = 'https://valor-jiu-jitsu.gymdesk.com/signup/v/';   // the free-trial form (lOmNk) is the #book-go link in the contact card
+  const PLANS = [
+    { id: 'unlimited', form: 'l4BQO', name: 'Unlimited', who: 'One adult or one kid, every class', price: 220, hi: true, inc: ['Every Gi and No-Gi class', 'Open mat included', 'Month to month'] },
+    { id: 'twice', form: '6V2a2', name: 'Two Classes a Week', who: 'Adults who train on a fixed routine', price: 200, inc: ['Any two classes per week', 'Gi or No-Gi', 'Month to month'] },
+    { id: 'womens', form: '6X28x', name: "Women's Self Defense", who: 'Self-defense with Coach Marnie, women only', price: 120, inc: ['One women-only class a week', 'No experience needed', 'Month to month'] },
+    { id: 'vets', form: '6a2Rm', name: 'Veterans and First Responders', who: 'Unlimited, with a thank-you rate', price: 200, inc: ['Every Gi and No-Gi class', 'Open mat included', 'Month to month'] },
+    { id: 'fam2', form: 'AR2Jq', name: 'Family of Two', who: 'Two people, one household', price: 420, inc: ['Unlimited for both', 'Kids and adults mix freely', 'One of you signs up; we add the other', 'Month to month'] },
+    { id: 'fam3', form: 'DjpVM', name: 'Family of Three', who: 'Three people, one household', price: 520, inc: ['Unlimited for all three', 'Kids and adults mix freely', 'One of you signs up; we add the others', 'Month to month'] }
+  ];
+  const FAQ = [
+    { q: 'What happens at my first class?', a: "Come ten minutes early, meet the coach, and join the warm-up. You'll learn two or three movements and drill them with a partner. Nobody is thrown into sparring on day one. Booking online covers the waiver; if you walk in, you'll sign it at the gym first." },
+    { q: 'What should I bring or wear for my first class?', a: "Shorts without pockets or zips and a T-shirt or rash guard are fine for your first few classes. For your first Gi class we can lend you a Gi if you don't have one; you'll need your own once you join. Bring sandals so you can walk on and off the mats easily, and a refillable water bottle." },
+    { q: 'Which kids class is my child in?', a: 'The age group is shown with each kids class in the live schedule. The coach can move a child between groups if size or experience calls for it.' },
+    { q: 'Is the women’s class only for women?', a: 'Yes. Coach Marnie runs it: women only on the mat, built around self-defense. See the live schedule for current times. Many members also train in the mixed adult classes. The women’s plan is $120 a month because it covers one class a week; the other adult plans cover two classes a week or more.' },
+    { q: 'Do veterans and first responders get a rate?', a: 'Yes, unlimited training at $200 a month. The gym also works with the WeDefy Foundation, which supports combat veterans training jiu-jitsu.' },
+    { q: 'What is open mat?', a: 'Members roll freely with whoever is there, Gi or No-Gi. It is included in every membership. See the live schedule for current times.' },
+    { q: 'Where do I park?', a: 'Most members park on Green Street. Los Robles and Colorado are tough for parking. You can also park at The Paseo, across the street.' },
+    { q: 'How do I cancel?', a: 'Email the gym at thevalorjiujitsu@gmail.com; the Pricing page has a cancel email ready to send. Memberships are month to month and there is no cancellation fee.' },
+    { q: 'Am I too old or too out of shape?', a: "No. We have members of all ages and we scale every drill. You don't have to get in shape to start jiu-jitsu. Start jiu-jitsu to get in shape." },
+    { q: 'Is my first class really free?', a: 'Yes. Book it on this page or walk in before any class on the schedule. Bring water.' }
+  ];
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const chev = '<svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>';
+  const check = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>';
+  const planHtml = (p, i) =>
+    '<article class="plan' + (p.hi ? ' plan--hi' : '') + ' reveal" style="--i:' + (i % 3) + '">' +
+    (p.hi ? '<span class="tag">All Classes</span>' : '') +
+    '<h2 class="h3">' + esc(p.name) + '</h2><p class="for">' + esc(p.who) + '</p>' +
+    '<p class="price"><b>$' + p.price + '</b><span>/ month</span></p>' +
+    '<ul>' + p.inc.map((x) => '<li>' + check + '<span>' + esc(x) + '</span></li>').join('') + '</ul>' +
+    '<div class="actions"><a class="btn ' + (p.hi ? 'btn--primary' : 'btn--ghost') + '" href="' + (p.form ? GD_SIGNUP + p.form : '/faq/#contact') + '">Join<span class="sr-only"> ' + esc(p.name) + '</span></a><a class="link" href="/faq/#contact">Try a free class first ' + chev + '</a></div>' +
+    '</article>';
+  const faqHtml = (f, i) =>
+    '<div class="acc__item" id="faq-' + i + '"><h2 class="sr-only">' + esc(f.q) + '</h2><button class="acc__btn" type="button" aria-expanded="false" aria-controls="faq-p-' + i + '" id="faq-b-' + i + '">' + esc(f.q) +
+    '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button>' +
+    '<div class="acc__panel" id="faq-p-' + i + '" role="region" aria-hidden="true" inert aria-labelledby="faq-b-' + i + '"><div><p>' + esc(f.a) + '</p></div></div></div>';
+  /* @prerender-end */
+
+  /* ---------- Helpers ---------- */
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const todayJs = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', weekday: 'short' }).format(new Date()));
+
+  const LIVE_HOST = /(^|\.)thevalorjiujitsu\.com$/i.test(location.hostname);   // live domain: real fallbacks; anywhere else: prototype previews
+  if (!document.documentElement.lang) document.documentElement.lang = 'en';      // the artifact skeleton has no lang; the build sets it in <html>
+
+  /* ---------- Header: scrolled state ---------- */
+  const hdr = $('#hdr');
+  const onScroll = () => hdr.classList.toggle('is-scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- Motion: one readable headline, finite section entrances and native route transitions ---------- */
+  const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let motionOK = !motionPreference.matches;
+  motionPreference.addEventListener('change', (e) => { motionOK = !e.matches; });
+  let heroPlayed = false;
+  /* Live build: coming from another page of this site, the page change is the motion, so the hero entrance plays only
+     on arrival from outside (a search result, a shared link, a typed address). */
+  const cameFromSite = () => { try { return !!document.documentElement.dataset.page && !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (_) { return false; } };
+  function playHero() {
+    const hero = $('.hero');
+    if (!hero || heroPlayed || !motionOK || document.visibilityState !== 'visible' || cameFromSite()) return;
+    heroPlayed = true;
+    hero.classList.add('anim');
+    setTimeout(() => hero.classList.remove('anim'), 1400);
+  }
+
+  /* ---------- Today marker in the hours table ---------- */
+  $$('.hours tr[data-day]').forEach((tr) => tr.classList.toggle('is-today', Number(tr.dataset.day) === todayJs));
+
+  /* Native schedule data/refresh is in gymdesk-ui.js. This origin-checked,
+     auto-sized official widget is the fallback; no copied timetable is used. */
+  const GD_SCHEDULE_URL = 'https://app.gymdesk.com/widgets/schedule/render/gym/AEQWL';
+  const sched = $('#sched');
+  let schedFrame = null, schedAlive = false;
+  const setSched = (state) => { if (sched) sched.dataset.state = state; };
+  const pokeSched = () => { try { if (schedFrame && schedFrame.contentWindow) schedFrame.contentWindow.postMessage(['setHeight', window.innerHeight], 'https://app.gymdesk.com'); } catch (_) {} };
+  function failSched() { if (!sched || schedAlive) return; setSched('failed'); }   // the live build ships no preview board
+  function mountSchedule() {
+    if (!sched || schedFrame || sched.dataset.mode === 'native') return;
+    schedFrame = document.createElement('iframe');
+    schedFrame.title = "This week's classes, from the gym's GymDesk schedule";
+    schedFrame.setAttribute('scrolling', 'no');
+    schedFrame.src = GD_SCHEDULE_URL;
+    schedFrame.addEventListener('load', () => { pokeSched(); setTimeout(failSched, 3000); }, { once: true });
+    $('#gd-sched').append(schedFrame);
+    setSched('loading');
+    setTimeout(failSched, 8000);
+  }
+  window.addEventListener('message', (e) => {
+    if (sched?.dataset.mode === 'native' || e.origin !== 'https://app.gymdesk.com' || !schedFrame || e.source !== schedFrame.contentWindow || !Array.isArray(e.data)) return;
+    const kind = e.data[0], value = e.data[1];
+    const frameTop = () => schedFrame.getBoundingClientRect().top + window.scrollY;
+    if (kind === 'setHeight') {
+      const h = Number(value);
+      if (!Number.isFinite(h) || h <= 100 || h > 30000) return;
+      schedAlive = true;
+      schedFrame.style.height = (h + 8) + 'px';
+      setSched('ready');
+    } else if (kind === 'scrollToTop') {
+      window.scrollTo({ top: frameTop() - hdr.offsetHeight - 12, behavior: motionOK ? 'smooth' : 'instant' });
+    } else if (kind === 'scroll') {
+      const y = frameTop() + (Number(value) || 0) - (window.innerHeight / 2 - (Number(e.data[2]) || 0));
+      window.scrollTo({ top: Math.max(0, y), behavior: motionOK ? 'smooth' : 'instant' });
+    } else if (kind === 'gymdesk-booking-redirect') {
+      if (typeof value === 'string' && /^https:\/\//i.test(value)) location.href = value;
+    }
+  });
+  window.addEventListener('resize', pokeSched);
+  window.addEventListener('valor:schedule-embed', () => { mountSchedule(); pokeSched(); });
+  setTimeout(() => {
+    if (sched && sched.dataset.mode === 'native' && !sched.dataset.nativeStarted) {
+      $('#native-schedule').hidden = true;
+      $('#native-fallback-note').hidden = false;
+      sched.dataset.mode = 'embed'; mountSchedule();
+    }
+  }, 15000);
+
+  /* ---------- Pricing (the live build writes the cards into the HTML; the prototype renders them here) ---------- */
+  const plansEl = $('#plans');
+  if (plansEl && !plansEl.firstElementChild) plansEl.innerHTML = PLANS.map(planHtml).join('');
+
+  /* ---------- FAQ accordion ---------- */
+  const acc = $('#acc');
+  if (acc && !acc.firstElementChild) acc.innerHTML = FAQ.map(faqHtml).join('');
+  if (acc) acc.addEventListener('click', (e) => {
+    const btn = e.target.closest('.acc__btn');
+    if (!btn) return;
+    const item = btn.parentElement;
+    const open = item.classList.contains('is-open');
+    $$('.acc__item.is-open', acc).forEach((it) => { it.classList.remove('is-open'); $('.acc__btn', it).setAttribute('aria-expanded', 'false'); $('.acc__panel', it).setAttribute('aria-hidden', 'true'); $('.acc__panel', it).setAttribute('inert', ''); });
+    if (!open) { item.classList.add('is-open'); btn.setAttribute('aria-expanded', 'true'); $('.acc__panel', item).setAttribute('aria-hidden', 'false'); $('.acc__panel', item).removeAttribute('inert'); }
+  });
+
+  /* ---------- Router: #home · #schedule · #pricing · #faq, plus #coaches #visit #contact ---------- */
+  const VIEWS = {};
+  $$('.view').forEach((v) => { VIEWS[v.dataset.view] = v; });
+  const ANCHORS = { coaches: 'home', visit: 'home', contact: 'faq', about: 'home' };
+  const TITLES = { home: 'Valor Jiu-Jitsu', schedule: 'Schedule · Valor Jiu-Jitsu', pricing: 'Pricing · Valor Jiu-Jitsu', faq: 'FAQ & Contact · Valor Jiu-Jitsu' };
+  let current = null;
+  /* Live build (build-site.mjs): one view per URL (/, /schedule/, /pricing/, /faq/), real links, <html data-page="…">,
+     and each page's own SEO <title>. The hash router then only scrolls to in-page anchors such as #contact. */
+  const PAGE = document.documentElement.dataset.page || '';
+
+  function show(view, target, explicit) {
+    const changed = view !== current;
+    Object.keys(VIEWS).forEach((k) => { VIEWS[k].hidden = k !== view; });
+    $$('.nav a[data-nav]').forEach((a) => a.classList.toggle('is-active', a.dataset.nav === view));
+    if (!PAGE) document.title = TITLES[view] || TITLES.home;
+    if (changed) {
+      const el = VIEWS[view];
+      if (motionOK && !document.startViewTransition && document.visibilityState === 'visible' && current !== null) {
+        el.classList.remove('is-entering'); void el.offsetWidth; el.classList.add('is-entering');
+        setTimeout(() => el.classList.remove('is-entering'), 400);
+      }
+      if (view === 'home') playHero();
+      current = view;
+    }
+    if (view === 'schedule') {
+      mountSchedule();
+      pokeSched();
+    }
+    const t = target ? document.getElementById(target === 'about' ? 'coaches' : target) : null;
+    if (t) {
+      const y = t.getBoundingClientRect().top + window.scrollY - (hdr.offsetHeight + 12);
+      window.scrollTo({ top: y, behavior: changed || !motionOK ? 'instant' : 'smooth' });
+    } else if (changed || explicit) {
+      window.scrollTo({ top: 0, behavior: changed || !motionOK ? 'instant' : 'smooth' });
+    }
+  }
+  let routeTransition = null;
+  function route(explicit) {
+    const h = (location.hash || '').replace('#', '');
+    if (PAGE) { show(PAGE, h && document.getElementById(h) ? h : null, explicit); return; }
+    const view = VIEWS[h] ? h : ANCHORS[h] || 'home';
+    const render = () => {
+      show(view, ANCHORS[h] ? h : null, explicit);
+      $$('.nav a[data-nav]').forEach((a) => { if (a.dataset.nav === view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+      if (explicit) { const main = $('#main'); main.tabIndex = -1; main.focus({ preventScroll: true }); }
+    };
+    if (motionOK && document.startViewTransition && current !== null && current !== view && document.visibilityState === 'visible') {
+      if (routeTransition) routeTransition.skipTransition();
+      routeTransition = document.startViewTransition(render);
+      routeTransition.ready.catch(() => {});
+      routeTransition.finished.catch(() => {});
+    } else render();
+  }
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    if (a.hasAttribute('data-skip')) { e.preventDefault(); const m = $('#main'); m.tabIndex = -1; m.focus(); return; }   // skip link: focus main without touching the route
+    const h = a.getAttribute('href').slice(1);
+    if (location.hash === '#' + h) { e.preventDefault(); route(true); }
+  });
+  window.addEventListener('hashchange', () => route(true));
+  route(false);
+  if ('IntersectionObserver' in window) {
+    const revealed = new WeakSet();
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(({ target, isIntersecting }) => {
+        if (!isIntersecting || !target.getBoundingClientRect().height || revealed.has(target)) return;
+        revealed.add(target); observer.unobserve(target);
+        if (!motionOK) return;
+        target.classList.add('is-revealing');
+        target.addEventListener('animationend', () => target.classList.remove('is-revealing'), { once: true });
+      });
+    }, { threshold: 0.06 });
+    $$('.reveal').forEach((el) => {
+      // Already on screen when the page appears: leave it as it is (animating it would blink it out and back in).
+      const r = el.getBoundingClientRect();
+      if (r.height && r.top < window.innerHeight && r.bottom > 0) { revealed.add(el); return; }
+      observer.observe(el);
+    });
+  }
+
+  /* Google reviews. With a Places API (New) key the band reads Google on every page load (nothing is stored: Google's
+     policy allows caching only the place ID). Without a key, previews read reviews.json, a dated copy of the listing in
+     the same shape; the live domain never does. Shown as Google returns them (its five "most relevant", its order), with
+     the author's name, avatar and profile link, the relative date, a note on ordering, and a link back to Google Maps.
+     Reviews by current coaches are left out and the note says so. */
+  const PLACE = { id: 'ChIJI55CRF7DwoARj9ILlhAUIJs', key: '', snapshot: '', coaches: ['David Zepeda', 'Marnie Wheeler', 'Jando', 'Jason', 'Hondo'] };
+  const rvBox = $('#reviews');
+  if (rvBox) {
+    const quotes = $('#quotes'), eyebrow = $('#reviews-eyebrow'), note = $('#reviews-note'), more = $('#reviews-link');
+    const isCoach = (n) => !!n && PLACE.coaches.some((c) => n.toLowerCase().includes(c.toLowerCase()));
+    const fmtRating = (r) => Number.isInteger(r) ? r.toFixed(1) : String(r);
+    const starRow = (r) => { const n = Math.min(5, Math.max(1, Math.round(r || 5))); return '★'.repeat(n) + '☆'.repeat(5 - n); };
+    const renderReviews = (p) => {
+      const list = (Array.isArray(p.reviews) ? p.reviews : []).filter((r) => r.text && r.text.text && !isCoach(r.authorAttribution && r.authorAttribution.displayName)).slice(0, 4);
+      if (!list.length) return false;
+      if (p.rating && p.userRatingCount) {
+        eyebrow.textContent = fmtRating(p.rating) + ' on Google · ' + p.userRatingCount + ' reviews';
+        const label = more.querySelector('span'); if (label) label.textContent = 'Read all ' + p.userRatingCount + ' reviews on Google Maps';
+      }
+      const allLink = (p.googleMapsLinks && p.googleMapsLinks.reviewsUri) || p.googleMapsUri; if (allLink) more.href = allLink;
+      quotes.innerHTML = list.map((r, i) => {
+        const a = r.authorAttribution || {}; const name = (a.displayName || 'A Google user').trim();
+        const full = r.text.text.trim(); const long = full.length > 330; const shown = long ? full.slice(0, 300).replace(/\s+\S*$/, '') + '…' : full;
+        const avatar = a.photoUri
+          ? '<img class="quote__avatar" src="' + esc(a.photoUri) + '" alt="" width="32" height="32" loading="lazy" referrerpolicy="no-referrer">'
+          : '<span class="quote__avatar quote__avatar--init" aria-hidden="true">' + esc(name[0] || '?') + '</span>';
+        const who = a.uri ? '<a href="' + esc(a.uri) + '" target="_blank" rel="noopener">' + esc(name) + '</a>' : esc(name);
+        const when = r.relativePublishTimeDescription ? ' · ' + esc(r.relativePublishTimeDescription) : '';
+        const on = r.googleMapsUri ? ' · <a href="' + esc(r.googleMapsUri) + '" target="_blank" rel="noopener">' + (long ? 'Full review' : 'On Google') + '</a>' : '';
+        return '<blockquote class="quote reveal" style="--i:' + i + '"><div class="stars" role="img" aria-label="' + Math.round(r.rating || 5) + ' out of 5 stars">' + starRow(r.rating) + '</div><p>' + esc(shown).replace(/\n+/g, '<br>') + '</p><footer>' + avatar + '<span>' + who + when + on + '</span></footer></blockquote>';
+      }).join('');
+      quotes.dataset.n = String(list.length);
+      let n = "Up to four of Google's most relevant reviews, in Google's order, minus any by our own coaches. Reviews aren't verified by Google, which removes fake content when it finds it.";
+      if (p._snapshot) n += ' Preview: a copy of the listing from ' + p._snapshot + '; the live site reads Google on every page load.';
+      note.textContent = n; note.hidden = false;
+      rvBox.dataset.state = p._snapshot ? 'snapshot' : 'live';
+      return true;
+    };
+    const loadReviews = async () => {
+      try {
+        let res;
+        if (PLACE.key) {
+          res = await fetch('https://places.googleapis.com/v1/places/' + PLACE.id + '?fields=rating,userRatingCount,googleMapsUri,googleMapsLinks,reviews&languageCode=en&key=' + encodeURIComponent(PLACE.key));
+        } else if (LIVE_HOST || !PLACE.snapshot) { rvBox.dataset.state = 'nokey'; return; }   // never stale copies on the live domain (the live build also blanks the snapshot)
+        else res = await fetch(PLACE.snapshot, { cache: 'no-store' });
+        if (!res.ok) throw new Error('reviews ' + res.status);
+        if (!renderReviews(await res.json())) rvBox.dataset.state = 'empty';
+      } catch (e) { rvBox.dataset.state = 'failed'; }
+    };
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { io.disconnect(); loadReviews(); } }, { rootMargin: '600px 0px' });
+      io.observe(rvBox);
+    } else loadReviews();
+    window.__loadReviews = loadReviews;   // test hook: hidden tabs never fire IntersectionObserver
+  }
+})();
+</script>
+<script>
+(function(){var V=window.valorConsent,bar=document.getElementById('consent'),opener=null,root=document.documentElement;if(!V||!bar)return;
+function fit(){root.style.setProperty('--consent-h',bar.offsetHeight+'px');}
+function show(from){opener=from||null;bar.hidden=false;root.classList.add('consent-open');fit();if(from)bar.querySelector('button').focus();}
+function hide(){var inside=bar.contains(document.activeElement);bar.hidden=true;root.classList.remove('consent-open');if(inside){if(opener)opener.focus();else document.activeElement.blur();}}
+bar.addEventListener('click',function(e){var b=e.target.closest('[data-consent]');if(b){V.set(b.getAttribute('data-consent'));hide();}});
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-consent-open]');if(b)show(b);});
+window.addEventListener('resize',function(){if(!bar.hidden)fit();});
+if(!V.state)show();})();
+window.addEventListener('gymdesk:conversion',function(e){if(window.valorConsent&&window.valorConsent.on)gtag('event','generate_lead',{lead_source:'website_inquiry',form_id:(e.detail&&e.detail.form)||''});});
+document.addEventListener('click',function(e){if(!(window.valorConsent&&window.valorConsent.on))return;var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+var h=a.href,ev='',p={link_url:h};
+if(h.indexOf("https://valor-jiu-jitsu.gymdesk.com/signup/v/lOmNk")===0)ev='start_trial_signup';
+else if(/gymdesk\.com\/signup\/v\//.test(h)){ev='start_membership_signup';var s=a.querySelector('.sr-only');p.plan=s?s.textContent.trim():'';}
+else if(/^tel:/.test(h))ev='click_call';
+else if(/^mailto:/.test(h))ev=/subject=Cancel/i.test(h)?'click_cancel_email':'click_email';
+else if(a.id==='reviews-link')ev='view_google_reviews';
+else if(/google\.com\/maps|maps\.apple\.com/.test(h)){ev='get_directions';p.map_app=/maps\.apple\.com/.test(h)?'apple':'google';}
+else if(/instagram\.com/.test(h))ev='click_instagram';
+if(ev)gtag('event',ev,p);},true);
+</script>
+<script src="/gymdesk-ui.js?v=cc9ebd4d80ff" defer></script>
+
+<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
+</body>
+</html>
